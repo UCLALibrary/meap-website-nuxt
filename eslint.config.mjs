@@ -31,6 +31,7 @@ export default withNuxt(
         after: 'readonly',
         beforeEach: 'readonly',
         afterEach: 'readonly',
+        expect: 'readonly',
         cy: 'readonly',
         Cypress: 'readonly'    // ADDED Cypress global
       }
