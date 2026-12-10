@@ -54,6 +54,14 @@ jobs:
           echo "Commit: $(git rev-parse HEAD)"
           echo "Short:  $(git rev-parse --short HEAD)"
 
+      # Step 6: Cache build
+      - name: Cache built static site
+        id: cache-nuxt3
+        uses: actions/cache@v3
+        with:
+          path: .output/public
+          key: nuxt3-site-${{ env.CURRENT_SHORT_SHA || github.sha }}
+
       - run: npm run generate
         env:
           CRAFT_ENDPOINT: ${{ secrets.CRAFT_PROD_ENDPOINT }}
