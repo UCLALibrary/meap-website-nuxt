@@ -73,6 +73,18 @@ jobs:
           ES_ALIAS: ${{ secrets.ES_ALIAS_PROD }}
           ES_INDEX_PREFIX: ${{ secrets.ES_INDEX_PREFIX_PROD }}
 
+      - name: Authenticate with AWS
+        uses: aws-actions/configure-aws-credentials@v6.3.2
+        with:
+          role-to-assume: arn:aws:iam::108858185616:role/github-upload-to-s3-meap
+          aws-region: us-east-1
+          audience: sts.amazonaws.com
+
+      - name: Upload MEAP static site to AWS S3
+        run: |
+          aws s3 rm --recursive s3://uclalib-meap-prod/ #delete previous iteration of site
+          aws s3 cp public s3://uclalib-meap-prod/ --recursive #upload latest iteration of site
+
       - name: Deploy to Netlify on release
         uses: nwtgck/actions-netlify@v2
         with:
