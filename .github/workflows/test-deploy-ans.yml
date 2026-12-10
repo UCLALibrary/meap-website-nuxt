@@ -77,4 +77,4 @@ jobs:
           echo "debug"
           ls -haltr .output/public
           aws s3 rm --recursive s3://uclalib-meap-prod/ #delete previous iteration of site
-          aws s3 cp public s3://uclalib-meap-prod/ --recursive #upload latest iteration of site
+          aws s3 cp .output/public s3://uclalib-meap-prod/ --recursive #upload latest iteration of site
