@@ -18,8 +18,6 @@ jobs:
       # Step 1: Always checkout repo so local actions and tags are available
       - name: Checkout repo (for local actions and tags)
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       # Step 2: Discover latest tag for schedule/manual builds
       - name: Get Latest Tag (schedule/manual)
@@ -54,14 +52,6 @@ jobs:
           echo "Commit: $(git rev-parse HEAD)"
           echo "Short:  $(git rev-parse --short HEAD)"
 
-      # Step 6: Cache build
-      - name: Cache built static site
-        id: cache-nuxt3
-        uses: actions/cache@v3
-        with:
-          path: .output/public
-          key: nuxt3-site-${{ env.CURRENT_SHORT_SHA || github.sha }}
-
       - run: npm run generate
         env:
           CRAFT_ENDPOINT: ${{ secrets.CRAFT_PROD_ENDPOINT }}
@@ -82,5 +72,7 @@ jobs:
 
       - name: Upload MEAP static site to AWS S3
         run: |
+          echo "debug"
+          ls -haltr .output/public
           aws s3 rm --recursive s3://uclalib-meap-prod/ #delete previous iteration of site
           aws s3 cp public s3://uclalib-meap-prod/ --recursive #upload latest iteration of site
