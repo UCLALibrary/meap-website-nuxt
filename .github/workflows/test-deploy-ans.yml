@@ -18,6 +18,8 @@ jobs:
       # Step 1: Always checkout repo so local actions and tags are available
       - name: Checkout repo (for local actions and tags)
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       # Step 2: Discover latest tag for schedule/manual builds
       - name: Get Latest Tag (schedule/manual)
