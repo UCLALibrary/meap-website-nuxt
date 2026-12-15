@@ -9,6 +9,10 @@ on:
   schedule:
     - cron:  '00 7 * * *' # 7am UTC = midnight PDT, 11pm PST
 
+permissions:
+  id-token: write   # This is required for requesting the JWT for AWS
+  contents: read    # This is required for actions/checkout
+
 jobs:
   nuxt-prod:
     name: Netlify deploy
@@ -83,7 +87,7 @@ jobs:
       - name: Upload MEAP static site to AWS S3
         run: |
           aws s3 rm --recursive s3://uclalib-meap-prod/ #delete previous iteration of site
-          aws s3 cp public s3://uclalib-meap-prod/ --recursive #upload latest iteration of site
+          aws s3 cp .output/public s3://uclalib-meap-prod/ --recursive #upload latest iteration of site
 
       - name: Deploy to Netlify on release
         uses: nwtgck/actions-netlify@v2
