@@ -86,8 +86,7 @@ jobs:
 
       - name: Upload MEAP static site to AWS S3
         run: |
-          aws s3 rm --recursive s3://uclalib-meap-prod/ #delete previous iteration of site
-          aws s3 cp .output/public s3://uclalib-meap-prod/ --recursive #upload latest iteration of site
+          aws s3 sync .output/public/ s3://uclalib-meap-prod/ --delete
 
       - name: Deploy to Netlify on release
         uses: nwtgck/actions-netlify@v2
