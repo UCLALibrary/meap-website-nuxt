@@ -9,6 +9,10 @@ on:
   schedule:
     - cron:  '00 7 * * *' # 7am UTC = midnight PDT, 11pm PST
 
+permissions:
+  id-token: write   # This is required for requesting the JWT for AWS
+  contents: read    # This is required for actions/checkout
+
 jobs:
   nuxt-prod:
     name: Netlify deploy
@@ -72,6 +76,17 @@ jobs:
           ES_WRITE_KEY: ${{ secrets.ES_WRITE_KEY_PROD }}
           ES_ALIAS: ${{ secrets.ES_ALIAS_PROD }}
           ES_INDEX_PREFIX: ${{ secrets.ES_INDEX_PREFIX_PROD }}
+
+      - name: Authenticate with AWS
+        uses: aws-actions/configure-aws-credentials@v6.3.2
+        with:
+          role-to-assume: arn:aws:iam::108858185616:role/github-upload-to-s3-meap
+          aws-region: us-east-1
+          audience: sts.amazonaws.com
+
+      - name: Upload MEAP static site to AWS S3
+        run: |
+          aws s3 sync .output/public/ s3://uclalib-meap-prod/ --delete
 
       - name: Deploy to Netlify on release
         uses: nwtgck/actions-netlify@v2
